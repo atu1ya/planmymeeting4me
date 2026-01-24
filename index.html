@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlanMyMeeting4Me</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <h1>PlanMyMeeting4Me</h1>
+        <p class="subtitle">A simple When2Meet-style scheduler with logins, guests, and calendar sync.</p>
+      </div>
+      <div class="header-actions" id="session-actions"></div>
+    </header>
+
+    <main>
+      <section class="panel" id="auth-panel">
+        <h2>Sign in or continue as guest</h2>
+        <div class="auth-grid">
+          <div>
+            <h3>Create account</h3>
+            <form id="signup-form" class="stack">
+              <label>
+                Name
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" minlength="6" required />
+              </label>
+              <button type="submit">Sign up</button>
+            </form>
+          </div>
+          <div>
+            <h3>Sign in</h3>
+            <form id="login-form" class="stack">
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required />
+              </label>
+              <button type="submit">Sign in</button>
+            </form>
+          </div>
+          <div>
+            <h3>Guest</h3>
+            <form id="guest-form" class="stack">
+              <label>
+                Display name
+                <input type="text" name="name" required />
+              </label>
+              <button type="submit">Continue as guest</button>
+            </form>
+          </div>
+        </div>
+        <p class="hint">Your data stays in this browser. Sign in if you want to store multiple meetings.</p>
+      </section>
+
+      <section class="panel" id="meeting-panel">
+        <h2>Meetings</h2>
+        <div class="meeting-grid">
+          <div>
+            <h3>Create a meeting</h3>
+            <form id="meeting-form" class="stack">
+              <label>
+                Meeting name
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                Description
+                <textarea name="description" rows="3"></textarea>
+              </label>
+              <label>
+                Start week (Monday)
+                <input type="date" name="week" required />
+              </label>
+              <label>
+                Earliest time
+                <input type="time" name="startTime" value="08:00" />
+              </label>
+              <label>
+                Latest time
+                <input type="time" name="endTime" value="20:00" />
+              </label>
+              <button type="submit">Create meeting</button>
+            </form>
+          </div>
+          <div>
+            <h3>Join a meeting</h3>
+            <form id="join-form" class="stack">
+              <label>
+                Meeting code
+                <input type="text" name="code" required />
+              </label>
+              <button type="submit">Open meeting</button>
+            </form>
+            <div>
+              <h4>Your meetings</h4>
+              <ul id="meeting-list" class="meeting-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="meeting-view" hidden>
+        <div class="meeting-header">
+          <div>
+            <h2 id="meeting-title"></h2>
+            <p id="meeting-description"></p>
+            <div class="meta">
+              <span id="meeting-code"></span>
+              <span id="meeting-week"></span>
+            </div>
+          </div>
+          <button id="close-meeting" class="secondary">Back to meetings</button>
+        </div>
+
+        <div class="calendar-sync" id="calendar-sync">
+          <h3>Connect your calendar</h3>
+          <p>Paste a public ICS link to pre-fill your busy times. Only you can see the event titles.</p>
+          <form id="calendar-form" class="stack inline">
+            <input type="url" name="url" placeholder="https://example.com/calendar.ics" required />
+            <button type="submit">Add calendar</button>
+          </form>
+          <div class="calendar-list" id="calendar-list"></div>
+          <div id="calendar-status" class="hint"></div>
+        </div>
+
+        <div class="availability-tools">
+          <div>
+            <h3>Your availability</h3>
+            <p>Click or drag to toggle availability. Your busy events appear as shaded cells with private reasons.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item available">You are free</span>
+            <span class="legend-item busy">Busy from your calendar</span>
+            <span class="legend-item unavailable">Unavailable</span>
+          </div>
+        </div>
+
+        <div class="grid-wrapper">
+          <div id="availability-grid" class="availability-grid"></div>
+        </div>
+
+        <div class="participants">
+          <h3>Participants</h3>
+          <ul id="participants-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
