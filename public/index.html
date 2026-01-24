@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlanMyMeeting4Me</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div>
+        <h1>PlanMyMeeting4Me</h1>
+        <p class="tagline">Whentomeet-style scheduling with logins, guests, and calendar overlays.</p>
+      </div>
+      <div class="user-info" id="userInfo"></div>
+    </header>
+
+    <main>
+      <section class="card" id="authSection">
+        <h2>Get started</h2>
+        <div class="auth-grid">
+          <form id="signupForm" class="panel">
+            <h3>Sign up</h3>
+            <label>
+              Name
+              <input name="name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="panel">
+            <h3>Log in</h3>
+            <label>
+              Email
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">Log in</button>
+          </form>
+
+          <form id="guestForm" class="panel">
+            <h3>Continue as guest</h3>
+            <label>
+              Display name
+              <input name="name" required />
+            </label>
+            <button type="submit">Continue</button>
+            <p class="hint">Guests can mark availability without creating an account.</p>
+          </form>
+        </div>
+        <div id="authMessage" class="message"></div>
+      </section>
+
+      <section class="card" id="dashboardSection" hidden>
+        <div class="dashboard-header">
+          <div>
+            <h2>Your meetings</h2>
+            <p>Create a meeting or join one with a link or ID.</p>
+          </div>
+          <div class="dashboard-actions">
+            <button id="logoutButton">Log out</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <form id="createMeetingForm" class="panel">
+            <h3>Create a meeting</h3>
+            <label>
+              Title
+              <input name="title" required />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="2"></textarea>
+            </label>
+            <div class="two-column">
+              <label>
+                Start date
+                <input type="date" name="startDate" required />
+              </label>
+              <label>
+                End date
+                <input type="date" name="endDate" required />
+              </label>
+            </div>
+            <div class="two-column">
+              <label>
+                Day starts
+                <input type="time" name="timeStart" value="09:00" required />
+              </label>
+              <label>
+                Day ends
+                <input type="time" name="timeEnd" value="18:00" required />
+              </label>
+            </div>
+            <label>
+              Slot length (minutes)
+              <input type="number" name="slotMinutes" value="30" min="15" max="120" />
+            </label>
+            <button type="submit">Create meeting</button>
+            <div class="message" id="createMeetingMessage"></div>
+          </form>
+
+          <div class="panel" id="meetingListPanel">
+            <h3>Meeting list</h3>
+            <ul id="meetingList" class="meeting-list"></ul>
+            <label class="join-label">
+              Join meeting by ID
+              <input id="joinMeetingId" placeholder="Paste meeting ID" />
+            </label>
+            <button id="joinMeetingButton">Open meeting</button>
+          </div>
+
+          <form id="calendarForm" class="panel" hidden>
+            <h3>Calendar subscriptions</h3>
+            <p class="hint">Add an iCal/ICS URL. Busy slots show up only to you.</p>
+            <label>
+              Calendar feed URL
+              <input name="url" type="url" placeholder="https://.../calendar.ics" />
+            </label>
+            <button type="submit">Add calendar</button>
+            <ul id="calendarList" class="calendar-list"></ul>
+            <div class="message" id="calendarMessage"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" id="meetingSection" hidden>
+        <div class="meeting-header">
+          <div>
+            <h2 id="meetingTitle"></h2>
+            <p id="meetingDescription"></p>
+            <p class="muted" id="meetingMeta"></p>
+          </div>
+          <div class="meeting-actions">
+            <button id="backButton">Back to dashboard</button>
+            <button id="shareButton">Copy share link</button>
+          </div>
+        </div>
+        <div class="meeting-grid">
+          <div class="availability-panel">
+            <h3>Your availability</h3>
+            <div class="availability-tools">
+              <button id="clearAvailability">Clear selections</button>
+              <button id="importCalendar">Overlay busy time</button>
+            </div>
+            <p class="hint">Busy slots are shown only to you. Click to mark yourself available anyway.</p>
+            <div id="availabilityGrid" class="grid"></div>
+            <button id="saveAvailability">Save availability</button>
+          </div>
+          <div class="summary-panel">
+            <h3>Group view</h3>
+            <p class="hint">Darker cells mean more people are available.</p>
+            <div id="summaryGrid" class="grid"></div>
+            <div id="participantList" class="participant-list"></div>
+          </div>
+        </div>
+        <div class="message" id="meetingMessage"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for quick group scheduling. Guests are welcome.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
