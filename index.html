@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlanMyMeeting4Me</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <h1>PlanMyMeeting4Me</h1>
+        <p>Simple group scheduling inspired by When2Meet.</p>
+      </div>
+      <div class="auth-status" id="authStatus"></div>
+    </header>
+
+    <main class="container">
+      <section class="panel" id="authPanel">
+        <h2>Sign in or create an account</h2>
+        <div class="grid">
+          <form id="loginForm" class="card">
+            <h3>Sign in</h3>
+            <label>Email
+              <input type="email" name="email" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit">Sign in</button>
+          </form>
+          <form id="signupForm" class="card">
+            <h3>Create account</h3>
+            <label>Name
+              <input type="text" name="name" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" required minlength="6" />
+            </label>
+            <button type="submit">Sign up</button>
+          </form>
+          <form id="guestForm" class="card">
+            <h3>Continue as guest</h3>
+            <label>Name
+              <input type="text" name="name" required />
+            </label>
+            <button type="submit">Enter as guest</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="accountPanel">
+        <div class="panel-header">
+          <h2>Your calendar subscriptions</h2>
+          <button class="secondary" id="logoutButton">Sign out</button>
+        </div>
+        <p class="muted">
+          Add your work/life calendars (ICS links). Busy times show to you only when selecting availability.
+        </p>
+        <form id="calendarForm" class="card inline">
+          <label>Calendar label
+            <input type="text" name="label" required />
+          </label>
+          <label>Calendar URL (ICS)
+            <input type="url" name="url" required placeholder="https://.../calendar.ics" />
+          </label>
+          <button type="submit">Add calendar</button>
+        </form>
+        <div id="calendarList" class="list"></div>
+      </section>
+
+      <section class="panel" id="meetingPanel">
+        <div class="panel-header">
+          <h2>Meetings</h2>
+          <button id="newMeetingButton">New meeting</button>
+        </div>
+        <div id="meetingList" class="list"></div>
+        <form id="meetingForm" class="card hidden">
+          <h3>Create a meeting</h3>
+          <div class="grid two">
+            <label>Title
+              <input type="text" name="title" required />
+            </label>
+            <label>Description
+              <input type="text" name="description" />
+            </label>
+            <label>Start date
+              <input type="date" name="startDate" required />
+            </label>
+            <label>End date
+              <input type="date" name="endDate" required />
+            </label>
+            <label>Daily start time
+              <input type="time" name="startTime" value="09:00" required />
+            </label>
+            <label>Daily end time
+              <input type="time" name="endTime" value="17:00" required />
+            </label>
+            <label>Slot size (minutes)
+              <select name="slotMinutes">
+                <option value="15">15</option>
+                <option value="30" selected>30</option>
+                <option value="60">60</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit">Create meeting</button>
+            <button type="button" class="secondary" id="cancelMeetingButton">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel hidden" id="detailPanel">
+        <div class="panel-header">
+          <div>
+            <h2 id="meetingTitle"></h2>
+            <p id="meetingDescription" class="muted"></p>
+          </div>
+          <button class="secondary" id="backButton">Back to meetings</button>
+        </div>
+        <div class="detail-meta" id="meetingMeta"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch available"></span>Available</span>
+          <span class="legend-item"><span class="legend-swatch busy"></span>Busy (shown only to you)</span>
+          <span class="legend-item"><span class="legend-swatch selected"></span>Your selection</span>
+        </div>
+        <div class="grid-wrapper">
+          <div class="availability-grid" id="availabilityGrid"></div>
+          <aside class="sidebar">
+            <h3>Everyone's availability</h3>
+            <div id="availabilitySummary"></div>
+            <h3>Your busy details</h3>
+            <div id="busyDetails"></div>
+            <button id="saveAvailabilityButton">Save availability</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
